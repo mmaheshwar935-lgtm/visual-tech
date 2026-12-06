@@ -1,20 +1,34 @@
 # Visual Tech
 
-Static website and PHP contact-form backend for Visual Tech.
+Static website with a Google Apps Script enquiry backend.
 
-## GitHub Pages
+## Live services
 
-The GitHub Actions workflow deploys `index.html` and `assets/` as a static site.
-GitHub Pages does not run PHP, so the contact form backend is included in this
-repository for PHP-capable hosting but is not available on the Pages deployment.
+- Website: https://mmaheshwar935-lgtm.github.io/visual-tech/
+- Enquiry backend: deployed Google Apps Script web app
 
-## PHP backend configuration
+GitHub Pages serves the website files. It does not execute PHP. The contact form
+posts to the Apps Script web app, which validates submissions, saves them in a
+Google Sheet in the script owner's Drive, and emails a notification to the
+account that owns the deployment. Replies to the notification go to the
+enquirer's email address.
 
-The backend requires PHP, MySQL, and the included PHPMailer library. Configure
-these environment variables on the PHP host:
+## Backend deployment
 
-- `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`
-- `SMTP_USERNAME`, `SMTP_APP_PASSWORD`, `ENQUIRY_RECIPIENT`
+The Apps Script project is named **Visual Tech Enquiry Backend**. Its web app
+must remain deployed to execute as the project owner and accessible to anyone
+so visitors can submit enquiries without signing in. The first successful
+submission creates the enquiry spreadsheet in the owner's Google Drive.
 
-For local development, the database defaults to `localhost:3306` with database
-`visual_tech` and user `root`. Do not commit credentials or `.env` files.
+The Pages workflow uses the deployed web-app URL below by default. To change it,
+set the repository Actions variable `APPS_SCRIPT_WEB_APP_URL` to the new HTTPS
+web-app URL and run the **Deploy static site to GitHub Pages** workflow again.
+
+Do not put passwords, API keys, or other credentials in the website or workflow.
+The backend sends mail using the Google account that owns its Apps Script
+deployment; it does not need SMTP credentials.
+
+## Legacy PHP files
+
+The repository also contains PHP contact-form files from an earlier backend.
+They are not used by the GitHub Pages website. GitHub Pages cannot run PHP.
