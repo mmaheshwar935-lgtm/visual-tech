@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Tech | Creative Digital Studio</title>
+<meta name="description" content="Visual Tech creates professional videos, photo edits and responsive websites to help businesses and creators grow their digital presence.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070914">
+<link rel="canonical" href="__SITE_URL__/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Visual Tech | Creative Digital Studio">
+<meta property="og:description" content="Professional video editing, photo editing and website building services from Visual Tech.">
+<meta property="og:url" content="__SITE_URL__/">
+
+<style>
+:root {
+    --bg-solid: #070914;
+    --surface: rgba(255, 255, 255, 0.04);
+    --surface-border: rgba(255, 255, 255, 0.09);
+    --text: #f4f5fb;
+    --muted: #a9afc7;
+    --primary: #8b5cf6;
+    --primary-light: #c4b5fd;
+    --accent: #22d3ee;
+    --pink: #f472b6;
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg-solid);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ---------- Header ---------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 8%;
+    background: rgba(7, 9, 20, 0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--surface-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 190px;
+    height: auto;
+    display: block;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--primary-light), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 26px;
+    font-size: 15px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.3s;
+}
+
+nav a:hover {
+    color: var(--text);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 50px;
+    padding: 80px 8%;
+    text-align: left;
+    overflow: hidden;
+    background:
+        radial-gradient(600px circle at 15% 20%, rgba(139, 92, 246, 0.35), transparent 60%),
+        radial-gradient(500px circle at 85% 75%, rgba(34, 211, 238, 0.22), transparent 60%),
+        radial-gradient(400px circle at 60% 10%, rgba(244, 114, 182, 0.18), transparent 60%),
+        var(--bg-solid);
+}
+
+/* subtle grid pattern */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: radial-gradient(circle at center, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 75%);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid var(--surface-border);
+    background: var(--surface);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--primary-light);
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5.5vw, 68px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+    letter-spacing: -1px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--primary-light), var(--accent), var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 540px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    filter: blur(50px);
+    opacity: 0.35;
+    border-radius: 30px;
+}
+
+.hero-image img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    border: 1px solid var(--surface-border);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--primary), #6d28d9);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.35);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(139, 92, 246, 0.5);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--surface-border);
+    box-shadow: none;
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    background: var(--surface);
+    box-shadow: none;
+}
+
+/* ---------- Sections ---------- */
+section {
+    padding: 90px 8%;
+    text-align: center;
+    position: relative;
+}
+
+.section-title {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 14px auto 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.section-description {
+    color: var(--muted);
+    margin: 0 auto 50px;
+    max-width: 560px;
+}
+
+.services, .portfolio, .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background: var(--surface);
+    padding: 30px 26px;
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius);
+    transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(139, 92, 246, 0.6);
+    box-shadow: 0 20px 45px rgba(139, 92, 246, 0.2);
+}
+
+.card .icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(34, 211, 238, 0.15));
+    border: 1px solid var(--surface-border);
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: var(--primary-light);
+}
+
+.card p {
+    color: var(--muted);
+}
+
+/* image cards */
+.card.has-img {
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+}
+
+.card.has-img img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.card.has-img:hover img {
+    transform: scale(1.08);
+}
+
+.card.has-img .card-body {
+    padding: 24px;
+    position: relative;
+    background: var(--bg-solid);
+}
+
+.card.has-img .card-body h3 {
+    margin-bottom: 8px;
+}
+
+/* ---------- Section backgrounds ---------- */
+#services {
+    background:
+        radial-gradient(700px circle at 100% 0%, rgba(139, 92, 246, 0.15), transparent 60%),
+        var(--bg-solid);
+}
+
+#portfolio {
+    background:
+        radial-gradient(700px circle at 0% 100%, rgba(34, 211, 238, 0.12), transparent 60%),
+        linear-gradient(180deg, #0b0f22, #090c1a);
+}
+
+.about {
+    background:
+        radial-gradient(circle at 20% 30%, rgba(244, 114, 182, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.18), transparent 50%),
+        #0a0d1d;
+}
+
+.contact {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.22), transparent 60%),
+        #070914;
+}
+
+/* ---------- Stats strip ---------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 40px 8%;
+    text-align: center;
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.15), rgba(34, 211, 238, 0.1));
+    border-top: 1px solid var(--surface-border);
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.stats h3 {
+    font-size: 34px;
+    background: linear-gradient(90deg, var(--primary-light), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stats p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.contact-wrap {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 40px;
+    align-items: center;
+    text-align: left;
+}
+
+.contact-wrap img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    border: 1px solid var(--surface-border);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 15px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #7e85a3;
+}
+
+select option {
+    background: #11162a;
+    color: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+form button {
+    margin-top: 5px;
+}
+
+#message {
+    color: var(--primary-light);
+    margin-top: 15px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: #05070f;
+    border-top: 1px solid var(--surface-border);
+    color: #8c93ad;
+}
+
+footer .logo {
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.footer-logo {
+    width: 150px;
+    height: auto;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        min-height: auto;
+    }
+
+    .hero p {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .contact-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .services, .portfolio, .features {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#home" class="brand">
+        <img src="assets/tech-vision-logo.png" alt="Tech Vision logo">
+    </a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <span class="badge">🎬 Video &bull; 📸 Photo &bull; 💻 Web</span>
+        <h1>We Create <span>Visual Magic.</span></h1>
+        <p>
+            Welcome to Visual Tech – Your creative digital partner.
+            We transform your ideas into stunning videos, beautiful
+            photos and professional websites.
+        </p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn">Get Started</a>
+            <a href="#portfolio" class="btn btn-outline">View Our Work</a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://placehold.co/800x600/1b1f3b/c4b5fd?text=Visual+Tech+Studio" alt="Visual Tech creative studio showcase" width="800" height="600">
+    </div>
+</section>
+
+<div class="stats">
+    <div><h3>3+</h3><p>Creative Services</p></div>
+    <div><h3>100%</h3><p>Client Focus</p></div>
+    <div><h3>24/7</h3><p>Enquiries Welcome</p></div>
+    <div><h3>Fast</h3><p>Reliable Delivery</p></div>
+</div>
+
+<section id="services">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-description">
+        Creative solutions to grow your digital presence.
+    </p>
+
+    <div class="services">
+
+        <div class="card">
+            <div class="icon">🎬</div>
+            <h3>Video Editing</h3>
+            <p>
+                Professional video editing, YouTube videos,
+                Instagram reels, promotional videos,
+                transitions and captions.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📸</div>
+            <h3>Photo Editing</h3>
+            <p>
+                Photo retouching, background removal,
+                image enhancement, product photography
+                and social media designs.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Website Building</h3>
+            <p>
+                Business websites, portfolio websites,
+                landing pages and responsive
+                website development.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="portfolio">
+    <h2 class="section-title">Our Portfolio</h2>
+    <p class="section-description">
+        Explore examples of creative work we can offer.
+    </p>
+
+    <div class="portfolio">
+
+        <div class="card has-img">
+            <!-- Replace with your own work, e.g. images/video-project.jpg -->
+            <img src="https://placehold.co/600x420/25234c/c4b5fd?text=Video+Projects" alt="Video editing project preview" loading="lazy" width="600" height="420">
+            <div class="card-body">
+                <h3>Video Projects</h3>
+                <p>Reels, cinematic edits and promotional videos.</p>
+            </div>
+        </div>
+
+        <div class="card has-img">
+            <img src="https://placehold.co/600x420/1d2a4a/67e8f9?text=Photo+Projects" alt="Photo retouching project preview" loading="lazy" width="600" height="420">
+            <div class="card-body">
+                <h3>Photo Projects</h3>
+                <p>Creative photo retouching and image designs.</p>
+            </div>
+        </div>
+
+        <div class="card has-img">
+            <img src="https://placehold.co/600x420/3a1f45/f9a8d4?text=Website+Projects" alt="Website design project preview" loading="lazy" width="600" height="420">
+            <div class="card-body">
+                <h3>Website Projects</h3>
+                <p>Modern websites for businesses and brands.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">Why Choose Visual Tech?</h2>
+    <p class="section-description">
+        We bring creativity and technology together.
+    </p>
+
+    <div class="features">
+
+        <div class="card">
+            <div class="icon">✨</div>
+            <h3>Creative Designs</h3>
+            <p>Unique ideas and attractive digital experiences.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>Reliable Delivery</h3>
+            <p>Clear communication and dependable project delivery.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤝</div>
+            <h3>Customer Support</h3>
+            <p>We listen to your requirements and work with you.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2 class="section-title">Let's Work Together</h2>
+    <p class="section-description">
+        Tell us about your project. We would love to hear from you!
+    </p>
+
+    <div class="contact-wrap">
+        <img src="https://placehold.co/600x650/1b1f3b/c4b5fd?text=Let's+Create" alt="Creative workspace" loading="lazy" width="600" height="650">
+
+        <div>
+
+<form id="contactForm" action="submit.php" method="POST">
+
+
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+                <select id="service" name="service" required>
+                    <option value="">Select a Service</option>
+                    <option>Video Editing</option>
+                    <option>Photo Editing</option>
+                    <option>Website Building</option>
+                    <option>Other</option>
+                </select>
+
+                <textarea id="details" name="details" placeholder="Describe Your Project" required></textarea>
+
+                <button type="submit" class="btn">Send Enquiry</button>
+            </form>
+
+            <p id="message"></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <img class="footer-logo" src="assets/tech-vision-logo.png" alt="Tech Vision">
+    <p>Creative Ideas. Digital Solutions.</p>
+    <p>© 2026 Visual Tech. All Rights Reserved.</p>
+</footer>
+
+
+<p id="message"></p>
+
+
+</body>
+</html>
