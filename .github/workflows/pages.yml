@@ -1,0 +1,85 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static site
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import os
+          import pathlib
+          import re
+          import shutil
+
+          owner, repository = os.environ["REPOSITORY"].split("/", 1)
+          if repository.lower() == f"{owner}.github.io".lower():
+              site_url = f"https://{owner}.github.io"
+          else:
+              site_url = f"https://{owner}.github.io/{repository}"
+          site_url = site_url.rstrip("/")
+
+          output = pathlib.Path("_site")
+          output.mkdir()
+          shutil.copy2("index.html", output / "index.html")
+          shutil.copytree("assets", output / "assets")
+
+          page = output / "index.html"
+          html = page.read_text(encoding="utf-8").replace("__SITE_URL__", site_url)
+          html, replacements = re.subn(
+              r'<form id="contactForm".*?</form>',
+              '<p>The contact form requires a PHP backend and is unavailable on this GitHub Pages site.</p>',
+              html,
+              count=1,
+              flags=re.DOTALL,
+          )
+          if replacements != 1:
+              raise SystemExit("Could not locate the contact form for the static build.")
+          page.write_text(html, encoding="utf-8")
+
+          (output / "robots.txt").write_text(
+              f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n",
+              encoding="utf-8",
+          )
+          (output / "sitemap.xml").write_text(
+              '<?xml version="1.0" encoding="UTF-8"?>\n'
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+              f"  <url><loc>{site_url}/</loc></url>\n"
+              "</urlset>\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

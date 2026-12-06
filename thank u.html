@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thank You | Visual Tech</title>
+
+<style>
+:root {
+    --bg: #070914;
+    --text: #f4f5fb;
+    --muted: #a9afc7;
+    --primary: #8b5cf6;
+    --cyan: #22d3ee;
+    --pink: #f472b6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(139,92,246,.3), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(34,211,238,.2), transparent 40%),
+        var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 55px 35px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.04);
+    border-radius: 24px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.4);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    width: 190px;
+    margin: 0 auto 35px;
+}
+
+.check {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--cyan));
+    box-shadow: 0 0 40px rgba(139,92,246,.4);
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 48px);
+    margin-bottom: 18px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #c4b5fd, var(--cyan), var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.note {
+    margin: 25px 0;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+    background: rgba(255,255,255,.04);
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 32px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), #6d28d9);
+    box-shadow: 0 10px 30px rgba(139,92,246,.35);
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(139,92,246,.5);
+}
+
+footer {
+    margin-top: 35px;
+    color: #777f9d;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 40px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="assets/tech-vision-logo.png"
+         alt="Visual Tech Logo"
+         class="logo">
+
+    <div class="check">✓</div>
+
+    <h1>Thank <span>You!</span></h1>
+
+    <p>
+        Your enquiry has been submitted successfully.
+    </p>
+
+    <p>
+        Thank you for choosing Visual Tech.
+        We appreciate your interest in our creative services.
+    </p>
+
+    <div class="note">
+        <p>
+            Our team will review your request and get in touch
+            with you as soon as possible.
+        </p>
+    </div>
+
+    <a href="index.html" class="btn">
+        Back to Home →
+    </a>
+
+    <footer>
+        <p>Creative Ideas. Digital Solutions.</p>
+        © 2026 Visual Tech. All Rights Reserved.
+    </footer>
+
+</div>
+
+</body>
+</html>
